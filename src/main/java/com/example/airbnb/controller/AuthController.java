@@ -6,7 +6,6 @@ import com.example.airbnb.dto.UserRegisterDTO;
 import com.example.airbnb.dto.UserResponseDTO;
 import com.example.airbnb.exception.InvalidCredentialsException;
 import com.example.airbnb.model.Usuario;
-import com.example.airbnb.model.enuns.RoleName;
 import com.example.airbnb.service.UserService;
 import com.example.airbnb.service.details.TokenService;
 import jakarta.validation.Valid;

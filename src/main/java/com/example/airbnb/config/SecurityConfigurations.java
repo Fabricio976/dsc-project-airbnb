@@ -32,19 +32,22 @@ public class SecurityConfigurations {
 
     // Não requerem autenticação para serem acessados
     public static final String[] ENDPOINTS_WITH_AUTHENTICATION_NOT_REQUIRED = {
-            "/airbnb/auth/**"
+            "/airbnb/auth/**",
+            "/airbnb/houses/listAll"
     };
 
     // Requerem autenticação para serem acessados
     public static final String[] ENDPOINTS_WITH_AUTHENTICATION_REQUIRED = {
-            "/airbnb/houses/**",
+            "/airbnb/booking",
+            "/airbnb/booking//my-bookings",
+            "/airbnb/booking/{id}"
 
     };
 
     // Só podem ser acessador por usuários locadores
     public static final String[] ENDPOINTS_CUSTOMER = {
-            HttpMethod.POST,"/airbnb/booking**",
-            "/airbnb/houses/listAll"
+            "/airbnb/booking**",
+
     };
 
     // Só podem ser acessador por usuários proprietarios

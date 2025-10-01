@@ -1,6 +1,5 @@
 package com.example.airbnb.controller;
 
-
 import com.example.airbnb.dto.HouseCreateDTO;
 import com.example.airbnb.dto.HouseDTO;
 import com.example.airbnb.service.HouseService;

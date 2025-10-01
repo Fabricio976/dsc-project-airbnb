@@ -1,4 +1,4 @@
-package com.example.airbnb.controller; // ou seu pacote de controller
+package com.example.airbnb.controller;
 
 import com.example.airbnb.dto.BookingCreateDTO;
 import com.example.airbnb.dto.BookingDTO;
