@@ -13,37 +13,29 @@ import com.example.airbnb.repository.BookingRepository;
 import com.example.airbnb.repository.HouseRepository;
 import com.example.airbnb.repository.UserRepository;
 import org.springframework.security.core.Authentication;
+import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
 
-import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.List;
 @Service
 public class BookingService {
 
     private final BookingRepository bookingRepository;
     private final HouseRepository houseRepository;
-    private final UserRepository userRepository;
     private final Mapper mapper;
 
     public BookingService(BookingRepository bookingRepository,
                           HouseRepository houseRepository,
-                          UserRepository userRepository,
-                          Mapper mapper) {
+                          Mapper mapper, UserRepository userRepository) {
         this.bookingRepository = bookingRepository;
         this.houseRepository = houseRepository;
-        this.userRepository = userRepository;
         this.mapper = mapper;
     }
 
-    public BookingDTO create(BookingCreateDTO dto, Authentication authentication) {
-        Usuario principal = (Usuario) authentication.getPrincipal();
-        String userId = principal.getId();
-
-        Usuario renter = userRepository.findById(userId)
-                .orElseThrow(() -> new ResourceNotFoundException("Usuário com ID '" + userId + "' não encontrado"));
-
+    public BookingDTO create(BookingCreateDTO dto, Usuario renter) {
         House house = houseRepository.findById(dto.getHouseId())
-                .orElseThrow(() -> new ResourceNotFoundException("Casa não encontrada"));
+                .orElseThrow(() -> new ResourceNotFoundException("House not found"));
 
         validateBookingDates(dto);
 
@@ -59,8 +51,9 @@ public class BookingService {
         return mapper.toBookingDTO(booking);
     }
 
+
     private void validateBookingDates(BookingCreateDTO dto) {
-        if (dto.getCheckIn().isBefore(LocalDate.now())) {
+        if (dto.getCheckIn().isBefore(LocalDateTime.now())) {
             throw new InvalidBookingException("A data de check-in não pode ser no passado.");
         }
         if (dto.getCheckOut().isBefore(dto.getCheckIn()) || dto.getCheckOut().isEqual(dto.getCheckIn())) {
@@ -68,17 +61,15 @@ public class BookingService {
         }
     }
 
-    public List<BookingDTO> findBookingsByCurrentUser(Authentication authentication) {
-
-        Usuario principal = (Usuario) authentication.getPrincipal();
-        String userId = principal.getId();
-
+    public List<BookingDTO> findBookingsByCurrentUser(Usuario usuario) {
+        String userId = usuario.getId();
         List<Booking> bookings = bookingRepository.findByRenterId(userId);
 
         return bookings.stream()
                 .map(mapper::toBookingDTO)
                 .toList();
     }
+
 
     public BookingDTO findById(Long id) {
         Booking booking = bookingRepository.findById(id)

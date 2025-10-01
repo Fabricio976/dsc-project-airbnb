@@ -2,11 +2,12 @@ package com.example.airbnb.controller;
 
 import com.example.airbnb.dto.BookingCreateDTO;
 import com.example.airbnb.dto.BookingDTO;
+import com.example.airbnb.model.Usuario;
 import com.example.airbnb.service.BookingService;
-import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -22,14 +23,15 @@ public class BookingController {
     }
 
     @PostMapping
-    public ResponseEntity<BookingDTO> create(@RequestBody @Valid BookingCreateDTO dto, Authentication authentication) {
-        BookingDTO createdBooking = bookingService.create(dto, authentication);
-        return ResponseEntity.status(HttpStatus.CREATED).body(createdBooking);
+    public ResponseEntity<BookingDTO> createBooking(@RequestBody BookingCreateDTO dto,
+                                                    @AuthenticationPrincipal Usuario usuario) {
+        BookingDTO bookingDTO = bookingService.create(dto, usuario);
+        return ResponseEntity.status(HttpStatus.CREATED).body(bookingDTO);
     }
 
     @GetMapping("/my-bookings")
-    public ResponseEntity<List<BookingDTO>> getMyBookings(Authentication authentication) {
-        List<BookingDTO> bookings = bookingService.findBookingsByCurrentUser(authentication);
+    public ResponseEntity<List<BookingDTO>> getMyBookings(@AuthenticationPrincipal Usuario usuario) {
+        List<BookingDTO> bookings = bookingService.findBookingsByCurrentUser(usuario);
         return ResponseEntity.ok(bookings);
     }
 

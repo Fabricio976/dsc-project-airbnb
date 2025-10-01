@@ -31,13 +31,26 @@ public class Mapper {
     }
 
     public Booking toEntity(BookingCreateDTO dto) {
-        return mapper.map(dto, Booking.class);
+        Booking booking = mapper.map(dto, Booking.class);
+        booking.setId(null);
+        return booking;
     }
 
     public BookingDTO toBookingDTO(Booking booking) {
         BookingDTO dto = mapper.map(booking, BookingDTO.class);
-        dto.setUserId(booking.getRenter().getId());
-        dto.setHouseId(booking.getHouse().getId());
+        dto.setId(booking.getId());
+        if (booking.getRenter() != null) {
+            dto.setUserId(booking.getRenter().getId());
+        }
+        if (booking.getHouse() != null) {
+            dto.setHouseId(booking.getHouse().getId());
+        }
+        if (booking.getStartDate() != null) {
+            dto.setCheckIn(booking.getStartDate());  // ou formatar ISO
+        }
+        if (booking.getEndDate() != null) {
+            dto.setCheckOut(booking.getEndDate());
+        }
         return dto;
     }
 }

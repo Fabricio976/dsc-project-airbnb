@@ -33,7 +33,6 @@ public class SecurityConfigurations {
     // Não requerem autenticação para serem acessados
     public static final String[] ENDPOINTS_WITH_AUTHENTICATION_NOT_REQUIRED = {
             "/airbnb/auth/**",
-            "/airbnb/houses/listAll"
     };
 
     // Requerem autenticação para serem acessados
@@ -62,6 +61,7 @@ public class SecurityConfigurations {
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .cors(cors -> cors.configurationSource(corsConfigurationSource()))
                 .authorizeHttpRequests(auth -> auth
+                        .requestMatchers(HttpMethod.GET, "/airbnb/houses/**").permitAll()
                         .requestMatchers(ENDPOINTS_WITH_AUTHENTICATION_NOT_REQUIRED).permitAll()
                         .requestMatchers(ENDPOINTS_WITH_AUTHENTICATION_REQUIRED).authenticated()
                         .requestMatchers(ENDPOINTS_CUSTOMER).hasRole("TENANT")

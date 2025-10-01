@@ -26,6 +26,7 @@ public class HouseController {
         return ResponseEntity.status(HttpStatus.CREATED).body(createdHouse);
     }
 
+    @GetMapping
     public ResponseEntity<Page<HouseDTO>> listAll(Pageable pageable) {
         Page<HouseDTO> housesPage = houseService.findAll(pageable);
         return ResponseEntity.ok(housesPage);

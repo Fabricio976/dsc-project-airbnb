@@ -18,7 +18,6 @@ public class Booking {
 
     @ManyToOne
     private House house;
-
     @ManyToOne
     private Usuario renter;
     private LocalDateTime createdAt = LocalDateTime.now();
