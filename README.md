@@ -20,9 +20,10 @@ API REST construída em Spring Boot que simula um sistema de reserva de casas, s
 
 ## 📦 Como Rodar o Projeto
 
+Já possue alguns testes de integreção em *RestAssured* se só usar para testes, se não:
+
 Siga os passos abaixo para colocar a API em funcionamento em seu ambiente.
 
-Já possue alguns testes de integreção em *RestAssured* se só usar para testes
 
 ### Clonar o Repositório
 
@@ -41,7 +42,7 @@ docker-compose up --build
 ```
 ### Exemplos de endpoints
 
-- Registro de usuário: `POST /auth/register/client`
+- Registro de usuário: `POST /auth/register/`
 - Login: `POST /auth/login`
 - Criar casa: `POST /house`
 - Criar reserva: `POST /booking`
